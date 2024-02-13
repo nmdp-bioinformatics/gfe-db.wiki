@@ -17,3 +17,19 @@ RETURN g
 ```
 
 should return 0 rows
+
+
+
+2. Feature uniqueness
+
+by accession number
+
+```
+MATCH (f:Feature)
+WITH f, count(f.accession) AS c
+WHERE c > 1
+RETURN f
+```
+
+should return 0 rows
+
